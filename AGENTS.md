@@ -40,3 +40,14 @@ Todo repositório consumidor deve manter o workflow diário
 `.github/workflows/update-harness.yml` (provisionado automaticamente pelo
 `npx fg-harness init`) para atualizar `@full-gauge/harness` via Pull Request
 após validar `typecheck`, `test` e `harness:eval`.
+
+## Segurança operacional e Git
+
+- Antes de alterar qualquer código, execute `git status --short` e preserve alterações locais preexistentes; nunca descarte ou sobrescreva trabalho existente sem autorização explícita.
+- Trabalhe estritamente no escopo solicitado. Pare e peça orientação antes de alterar APIs, contratos ou banco de dados fora do escopo, resolver conflitos com risco de perda de dados, usar `force push` ou contornar proteções de branch.
+- Não acesse bancos de dados, sites ou sistemas pelo navegador, nem leia, insira ou reutilize senhas e outras credenciais sem autorização explícita do usuário para o alvo e a finalidade. Acesso de leitura não autoriza alterações ou envios.
+- Quando o usuário pedir apenas uma consulta ou diagnóstico, não altere arquivos.
+
+## Repositório público (higiene do harness)
+
+Este repositório é **público**. Nunca adicione regras de negócio específicas de produtos internos, nomes de sistemas/tabelas privadas, domínios corporativos reais ou credenciais neste harness. Regras específicas pertencem exclusivamente ao repositório consumidor.

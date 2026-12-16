@@ -33,16 +33,24 @@ Em projetos exclusivos de backend (ex.: Workers/APIs) ou exclusivos de frontend
 As dependências internas devem apontar para dentro:
 
 ```text
-domain/          -> nenhuma camada externa ou runtime (sem fetch, Request, Response, env, Supabase)
+domain/          -> nenhuma camada externa ou runtime (sem fetch, Request, Response, env, banco de dados)
 application/     -> domain/ e contratos próprios (ports)
-infrastructure/  -> application/ e domain/ (Supabase, Entra ID, WebCrypto, KV/D1/R2)
+infrastructure/  -> application/ e domain/ (clientes HTTP, provedores de identidade, banco de dados, WebCrypto, KV/D1/R2)
 http/ (routes/)  -> application/ e infrastructure/ apenas na composição
 ```
+
+## Debugging, contratos e regressão
+
+- Antes de corrigir um bug, rastreie o fluxo real de dados ponta a ponta (estado real, payload e callers) em vez de mascarar o sintoma.
+- Não remova campos de payload, DTOs ou `select` sem rastrear todos os consumidores antes.
+- Sempre inclua teste de regressão ao corrigir um bug real: priorize teste E2E para fluxos de UI e teste de API/worker para contratos.
+- Salve arquivos de texto sempre em UTF-8 e revise encoding, acentuação e caracteres especiais antes de confirmar mudanças.
 
 ## Processo e critérios de entrega
 
 Uma entrega está pronta quando:
 - Os critérios de aceite (`CA-01`, `CA-02`...) estão atendidos, incluindo caminhos de falha.
 - `typecheck` (`tsc --noEmit`), `lint`, testes (`node --test` / `vitest`) e `build` passam.
+- Uma self-review curta via `git diff` confirma que apenas arquivos no escopo foram alterados; informe claramente qualquer validação que não pôde ser executada e eventuais riscos residuais.
 - Não há credenciais, segredos ou dados sensíveis em código ou logs.
 - Specs e documentação refletem o comportamento entregue.
