@@ -1,0 +1,37 @@
+# Instruções para agentes
+
+Este é um harness compartilhado, consumido como submódulo pelos repositórios
+JavaScript, TypeScript (Cloudflare Workers / Node) e React SPA. Em um
+repositório consumidor, "raiz do projeto" é a raiz do consumidor; os arquivos
+deste harness são somente leitura. Os links abaixo são relativos a este arquivo.
+
+Antes de implementar ou revisar código, consulte as
+[especificações de desenvolvimento](specs/README.md) e os documentos da camada
+afetada. As decisões registradas no `AGENTS.md` da raiz do consumidor e em
+`specs/decisions/` prevalecem sobre as pendências descritas aqui.
+
+Quando a mudança exigir novas regras ou contratos, copie o
+[modelo de funcionalidade](specs/templates/funcionalidade.md) para
+`specs/features/<nome>.md` **na raiz do consumidor**. Nunca crie specs de
+projeto dentro do harness.
+
+Para tarefas de código, leia e siga a skill
+[ponytail](.agents/skills/ponytail/SKILL.md), mantendo a solução mínima,
+sem over-engineering e com tipos estritos. Quando for solicitado TDD rigoroso
+ou análise de causa raiz, utilize a skill [ub-mode](.agents/skills/ub-mode/SKILL.md).
+
+Para tarefas de backend JS/TS (Cloudflare Workers / Node), leia e siga:
+- [ts-backend](.agents/skills/ts-backend/SKILL.md)
+- [cloudflare-workers](.agents/skills/cloudflare-workers/SKILL.md) (quando rodar em Workers/Pages)
+
+Para tarefas de frontend React, leia e siga:
+- [react-spa](.agents/skills/react-spa/SKILL.md)
+
+Os [hooks de Git](.githooks/README.md) são compartilhados e configurados pelo
+script de instalação do harness. Não os edite para um projeto: os comandos de
+validação do consumidor (`typecheck`, `lint`, `test`, `build`) ficam em
+`.githooks.local/pre-commit` e `.githooks.local/pre-push` na raiz do consumidor.
+
+Sempre que for solicitada uma revisão de conformidade com o harness, execute:
+`powershell -ExecutionPolicy Bypass -File .harness/evals/run_evals.ps1`
+(ou `python .harness/evals/run_evals.py` no Linux/macOS).

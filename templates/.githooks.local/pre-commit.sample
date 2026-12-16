@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+# Validações pré-commit do projeto consumidor (typecheck e lint).
+
+if [ -f package.json ]; then
+    npm run typecheck --if-present
+    npm run lint --if-present
+fi
+
+if [ -f worker/package.json ]; then
+    npm --prefix worker run typecheck --if-present
+    npm --prefix worker run lint --if-present
+fi
+
+if [ -f web/package.json ]; then
+    npm --prefix web run typecheck --if-present
+    npm --prefix web run lint --if-present
+fi

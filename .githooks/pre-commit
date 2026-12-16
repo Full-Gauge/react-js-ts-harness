@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+# 1. Valida whitespace inválido nos arquivos staged
+git diff --cached --check
+
+# 2. Bloqueia arquivos confidenciais ou segredos staged
+staged_files=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -n "$staged_files" ]; then
+    for file in $staged_files; do
+        case "$file" in
+            *.env|*.env.*|.dev.vars|.dev.vars.*)
+                case "$file" in
+                    *.env.example|*.env.sample|*.env.template|.dev.vars.example) ;;
+                    *)
+                        echo "ERRO: Arquivo confidencial preparado para commit: $file" >&2
+                        echo "Segredos devem vir de configuração externa ao código (specs/backend-ts.md)." >&2
+                        exit 1
+                        ;;
+                esac
+                ;;
+            *.pfx|*.p12|*.key|id_rsa|id_ed25519)
+                echo "ERRO: Certificado ou chave privada preparada para commit: $file" >&2
+                exit 1
+                ;;
+        esac
+    done
+
+    staged_code=$(printf '%s\n' "$staged_files" | grep -v '\.md$' || true)
+    if [ -n "$staged_code" ]; then
+        # shellcheck disable=SC2086
+        if git diff --cached -U0 -- $staged_code | grep -E '^\+[ ]*(-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{82})' >/dev/null 2>&1; then
+            echo "ERRO: O commit contém possíveis credenciais ou chaves privadas nos arquivos preparados." >&2
+            exit 1
+        fi
+    fi
+fi
+
+# 3. Validações do projeto consumidor
+if [ -f .githooks.local/pre-commit ]; then
+    sh .githooks.local/pre-commit "$@"
+fi
