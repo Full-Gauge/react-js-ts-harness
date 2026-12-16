@@ -20,6 +20,6 @@ pendências descritas no harness.
 - Domínio e bounded contexts:
 - Runtime / Backend (Cloudflare Workers, Node, TypeScript):
 - Frontend React (versão, Vite, gerenciador de pacotes):
-- Banco de dados e persistência:
+- Banco de dados, persistência e schema/prefixo do projeto:
 - Autenticação:
 - Comandos de typecheck, lint, testes e build:
