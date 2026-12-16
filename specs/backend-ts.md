@@ -8,7 +8,7 @@ Organize o backend em módulos coesos dentro de `src/` (ou `worker/src/`):
 | --- | --- |
 | `domain/` | Tipos de domínio, políticas puras, invariantes (sem I/O nem `fetch`) |
 | `application/` | Casos de uso, DTOs e contratos/ports para acesso externo |
-| `infrastructure/` | Clientes HTTP (Supabase PostgREST, Entra ID), WebCrypto/HMAC, bindings KV/D1/R2 |
+| `infrastructure/` | Clientes HTTP externos, provedores de identidade, banco de dados, WebCrypto/HMAC, bindings KV/D1/R2 |
 | `http/` | Roteamento, CORS por allowlist, cookies `HttpOnly`, validação de entrada e respostas de erro |
 
 ## Regras de domínio e aplicação
@@ -22,7 +22,7 @@ Organize o backend em módulos coesos dentro de `src/` (ou `worker/src/`):
 - CORS deve validar `Origin` contra uma allowlist explícita (`FRONTEND_ORIGINS`) — nunca use `Access-Control-Allow-Origin: *` junto com `Access-Control-Allow-Credentials: true`.
 - Cookies de sessão devem ser `HttpOnly`, `Secure` (em HTTPS), com `SameSite` explícito (`None` + `Partitioned` em cross-origin HTTPS, `Lax` em localhost).
 - Respostas de erro devem usar status HTTP semânticos (`400`, `401`, `403`, `404`, `409`, `502`) e payload estruturado (`{ ok: false, code, message }` ou RFC 9457 `ProblemDetails`), nunca vazando stack trace, SQL ou segredos.
-- Segredos (`AUTH_SESSION_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, `GRAPH_CLIENT_SECRET`) devem vir exclusivamente de variáveis de ambiente / secrets do Worker.
+- Segredos (ex.: `SESSION_SECRET`, `API_KEY`, `OAUTH_CLIENT_SECRET`) devem vir exclusivamente de variáveis de ambiente / secrets do Worker.
 - Chamadas HTTP externas devem validar `response.ok` e tratar falhas explicitamente.
 
 ## Testes

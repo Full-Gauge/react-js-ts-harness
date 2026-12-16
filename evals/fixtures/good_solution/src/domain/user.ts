@@ -4,5 +4,5 @@ export interface User {
 }
 
 export function isCorporateEmail(email: string): boolean {
-  return email.trim().toLowerCase().endsWith('@fullgauge.com.br');
+  return email.trim().toLowerCase().endsWith('@example.com');
 }
