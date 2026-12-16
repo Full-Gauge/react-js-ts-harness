@@ -1,18 +1,16 @@
 # Instruções para agentes
 
-Este repositório usa o harness compartilhado de React, JS & TS, montado como
-submódulo em `{{HARNESS_PATH}}/`. Antes de qualquer tarefa, leia e siga
+Este repositório usa o harness compartilhado `@full-gauge/harness`
+(instalado em `{{HARNESS_PATH}}/`). Antes de qualquer tarefa, leia e siga
 [{{HARNESS_PATH}}/AGENTS.md]({{HARNESS_PATH}}/AGENTS.md).
 
 - Não edite arquivos em `{{HARNESS_PATH}}/`; mudanças nas regras compartilhadas
-  são feitas no repositório do harness e atualizadas aqui pelo submódulo.
+  são feitas no repositório do harness.
 - Specs deste projeto ficam na raiz deste repositório: `specs/features/` e
   `specs/decisions/`.
 - Validações deste projeto ficam em `.githooks.local/pre-commit` e
   `.githooks.local/pre-push`.
-- Para validar conformidade com o harness, execute:
-  `powershell -ExecutionPolicy Bypass -File {{HARNESS_PATH}}/evals/run_evals.ps1`
-  (ou `python {{HARNESS_PATH}}/evals/run_evals.py` no Linux/macOS).
+- Para validar conformidade com o harness, execute: `npx fg-harness eval`.
 
 ## Decisões do projeto
 

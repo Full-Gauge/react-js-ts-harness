@@ -1,0 +1,26 @@
+{
+  "name": "@full-gauge/harness",
+  "version": "1.0.0",
+  "description": "Harness compartilhado (specs, skills, hooks e evals) para projetos React, JavaScript e TypeScript da Full Gauge.",
+  "type": "module",
+  "bin": {
+    "fg-harness": "./bin/fg-harness.mjs"
+  },
+  "files": [
+    "bin/",
+    "specs/",
+    ".agents/",
+    ".githooks/",
+    "templates/",
+    "evals/fixtures/",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node bin/fg-harness.mjs eval --self-test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
