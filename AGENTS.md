@@ -35,3 +35,8 @@ validação do consumidor (`typecheck`, `lint`, `test`, `build`) ficam em
 Sempre que for solicitada uma revisão de conformidade com o harness, execute:
 `powershell -ExecutionPolicy Bypass -File .harness/evals/run_evals.ps1`
 (ou `python .harness/evals/run_evals.py` no Linux/macOS).
+
+Todo repositório consumidor deve manter o workflow diário
+`.github/workflows/update-harness.yml` (provisionado automaticamente pelo
+`npx fg-harness init`) para atualizar `@full-gauge/harness` via Pull Request
+após validar `typecheck`, `test` e `harness:eval`.

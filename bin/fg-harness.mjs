@@ -321,6 +321,25 @@ function cmdInit(targetDir) {
     console.log('Criado mcp.json');
   }
 
+  const workflowDir = path.join(rootDir, '.github', 'workflows');
+  const updateWorkflowDest = path.join(workflowDir, 'update-harness.yml');
+  const updateWorkflowSrc = path.join(
+    HARNESS_ROOT,
+    'templates',
+    '.github',
+    'workflows',
+    'update-harness.yml',
+  );
+  if (!fs.existsSync(updateWorkflowDest) && fs.existsSync(updateWorkflowSrc)) {
+    fs.mkdirSync(workflowDir, { recursive: true });
+    fs.writeFileSync(
+      updateWorkflowDest,
+      (readText(updateWorkflowSrc) || '').replace(/\r\n/g, '\n'),
+      'utf8',
+    );
+    console.log('Criado .github/workflows/update-harness.yml (atualização diária automática)');
+  }
+
   const skillsDestDir = path.join(rootDir, '.agents', 'skills');
   fs.mkdirSync(skillsDestDir, { recursive: true });
   const skillsSrcDir = path.join(HARNESS_ROOT, '.agents', 'skills');

@@ -1,0 +1,60 @@
+name: Update @full-gauge/harness
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-harness:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Update @full-gauge/harness
+        run: npm update @full-gauge/harness
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate project with updated harness
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run typecheck --if-present
+          npm test --if-present
+          npm run harness:eval --if-present
+
+      - name: Create Pull Request
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: atualiza @full-gauge/harness"
+          branch: chore/update-fg-harness
+          delete-branch: true
+          title: "chore: atualiza @full-gauge/harness"
+          body: |
+            Atualização diária automática de `@full-gauge/harness`.
+
+            - `npm update @full-gauge/harness` executado
+            - `typecheck`, `test` e `harness:eval` validados com sucesso

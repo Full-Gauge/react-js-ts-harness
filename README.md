@@ -27,11 +27,13 @@ npm install -D @full-gauge/harness
 npm install -D git+https://github.com/Full-Gauge/react-js-ts-harness.git#main
 ```
 
-### 2. Inicializar hooks, skills e `AGENTS.md`
+### 2. Inicializar hooks, skills, `AGENTS.md` e atualização diária
 
 ```sh
 npx fg-harness init
 ```
+
+O `init` também cria `.github/workflows/update-harness.yml`, que executa diariamente (`08:00 UTC`), atualiza `@full-gauge/harness`, valida `typecheck`, `test` e `harness:eval` e abre um Pull Request automático quando houver nova versão.
 
 Opcionalmente, adicione ao `package.json` do projeto consumidor para configurar hooks automaticamente após `npm install`:
 
