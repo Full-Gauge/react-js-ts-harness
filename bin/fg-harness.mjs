@@ -189,33 +189,52 @@ function checkFrontendSpa(rootDir) {
   return { passed: violations.length === 0, violations };
 }
 
+function collectSpecFiles(featuresDir) {
+  if (!fs.existsSync(featuresDir)) {
+    return [];
+  }
+
+  const entries = fs.readdirSync(featuresDir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    if (entry.isFile() && entry.name.endsWith('.md')) {
+      files.push({ label: entry.name, fullPath: path.join(featuresDir, entry.name) });
+    } else if (entry.isDirectory()) {
+      const specPath = path.join(featuresDir, entry.name, 'spec.md');
+      if (fs.existsSync(specPath)) {
+        files.push({ label: `${entry.name}/spec.md`, fullPath: specPath });
+      }
+    }
+  }
+
+  return files.sort((a, b) => a.label.localeCompare(b.label));
+}
+
 function checkSpecFirst(rootDir) {
   const violations = [];
   const featuresDir = path.join(rootDir, 'specs', 'features');
+  const specs = collectSpecFiles(featuresDir);
 
-  if (!fs.existsSync(featuresDir)) {
-    violations.push('Nenhum arquivo de especificação encontrado em specs/features/*.md');
-    return { passed: false, violations };
-  }
-
-  const specs = fs.readdirSync(featuresDir).filter((name) => name.endsWith('.md'));
   if (specs.length === 0) {
-    violations.push('Nenhum arquivo de especificação encontrado em specs/features/*.md');
+    violations.push(
+      'Nenhum arquivo de especificação encontrado em specs/features/*.md ou specs/features/*/spec.md',
+    );
     return { passed: false, violations };
   }
 
-  for (const name of specs) {
-    const content = readText(path.join(featuresDir, name));
+  for (const { label, fullPath } of specs) {
+    const content = readText(fullPath);
     if (content === null) {
       continue;
     }
     if (!/\bCA-\d{2}\b/.test(content)) {
-      violations.push(`[${name}] Não contém critérios de aceite (ex: CA-01)`);
+      violations.push(`[${label}] Não contém critérios de aceite (ex: CA-01)`);
     }
     const hasGwt =
       /\bDado\b/i.test(content) && /\bQuando\b/i.test(content) && /\bEnt[aã]o\b/i.test(content);
     if (!hasGwt) {
-      violations.push(`[${name}] Critérios devem seguir Dado / Quando / Então`);
+      violations.push(`[${label}] Critérios devem seguir Dado / Quando / Então`);
     }
   }
 
