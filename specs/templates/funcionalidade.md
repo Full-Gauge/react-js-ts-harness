@@ -14,6 +14,7 @@ Status: proposta | em desenvolvimento | entregue
 - Bounded context e termos do negócio:
 - Regras e invariantes numeradas:
 - Permissões e restrições:
+- Edge cases e caminhos de falha (duplicidade, concorrência, ausência de dados, indisponibilidade):
 
 ## Contrato da API
 

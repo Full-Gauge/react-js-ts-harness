@@ -48,6 +48,11 @@ http/ (routes/)  -> application/ e infrastructure/ apenas na composição
 
 ## Processo e critérios de entrega
 
+Para funcionalidades médias ou grandes, organize a entrega em 4 fases dentro de
+`specs/features/<nome>/`: `spec.md` (o quê e por quê) → `plan.md` (como) →
+`tasks.md` (checklist incremental com arquivos e *done when*) → implementação
+(uma task por commit/diff revisável, marcando `[x]` ao concluir).
+
 Uma entrega está pronta quando:
 - Os critérios de aceite (`CA-01`, `CA-02`...) estão atendidos, incluindo caminhos de falha.
 - `typecheck` (`tsc --noEmit`), `lint`, testes (`node --test` / `vitest`) e `build` passam.

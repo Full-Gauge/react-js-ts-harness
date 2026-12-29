@@ -10,10 +10,22 @@ Antes de implementar ou revisar código, consulte as
 afetada. As decisões registradas no `AGENTS.md` da raiz do consumidor e em
 `specs/decisions/` prevalecem sobre as pendências descritas aqui.
 
-Quando a mudança exigir novas regras ou contratos, copie o
-[modelo de funcionalidade](specs/templates/funcionalidade.md) para
-`specs/features/<nome>.md` **na raiz do consumidor**. Nunca crie specs de
-projeto dentro do harness.
+Quando a mudança exigir novas regras, contratos ou múltiplos arquivos, siga o
+fluxo **Spec-Driven em 4 fases** criando a pasta `specs/features/<nome>/` **na
+raiz do consumidor** (ou `specs/features/<nome>.md` para entregas simples):
+
+1. **Specify (`spec.md`):** copie [funcionalidade.md](specs/templates/funcionalidade.md)
+   com problema, objetivos, fora de escopo (*non-goals*), *edge cases* e critérios `CA-XX` (`Dado / Quando / Então`).
+2. **Plan (`plan.md`):** copie [plan.md](specs/templates/plan.md) com arquitetura,
+   dados/migrations, contratos e arquivos impactados.
+3. **Tasks (`tasks.md`):** copie [tasks.md](specs/templates/tasks.md) com tasks
+   pequenas, cada uma listando arquivos alvo, critério *done when* e validação.
+4. **Implement:** execute **uma task por vez**, gere um diff pequeno e revisável,
+   rode as validações e marque `[x]` no `tasks.md` no mesmo commit.
+
+Decisões arquiteturais duráveis e aprendizados críticos de infraestrutura devem
+ser registrados em `specs/decisions/ADR-XXX-<titulo>.md` usando
+[decisao.md](specs/templates/decisao.md). Nunca crie specs de projeto dentro do harness.
 
 Para tarefas de código, leia e siga a skill
 [ponytail](.agents/skills/ponytail/SKILL.md), mantendo a solução mínima,
